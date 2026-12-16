@@ -181,7 +181,7 @@ The most complex challenge in this build was getting **AD replication working co
 
 ## About
 
-**Ebrima Jallow** — IT Support Specialist | Sysadmin | Worcester, MA
+**Ebrima Jallow** — SOC Analyst | Security Monitoring & Incident Response
 - [LinkedIn](https://www.linkedin.com/in/ebrima-jallow1/)
-- B.Tech Computer Engineering, Delhi Technological University
-- SANS GFACT (In Progress) | CompTIA A+ (Studying)
+- B.Tech Computer Engineering (Minor in Cybersecurity), Delhi Technological University
+- GIAC GCIH · GSEC · GFACT
