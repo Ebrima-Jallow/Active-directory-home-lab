@@ -148,15 +148,17 @@ The most complex challenge in this build was getting **AD replication working co
 | Script | Description |
 |---|---|
 | `scripts/New-BulkADUsers.ps1` | Creates AD users from CSV with OU placement, group assignment, and forced password reset |
-| `scripts/Get-StaleAccounts.ps1` | Detects inactive accounts 90+ days, exports report, disables accounts *(coming soon)* |
-| `scripts/Reset-UserPassword.ps1` | Resets password and forces change at next logon with audit log *(coming soon)* |
-| `scripts/Export-ADUserReport.ps1` | Exports all AD user data to CSV and JSON *(coming soon)* |
+| `scripts/Get-StaleAccounts.ps1` | Detects inactive accounts 90+ days, exports report, disables accounts |
+| `scripts/Reset-UserPassword.ps1` | Resets password and forces change at next logon with audit log |
+| `scripts/Export-ADUserReport.ps1` | Exports all AD user data to CSV and JSON |
 
 ## Sample Files
 
 | File | Description |
 |---|---|
 | `samples/new-users.csv` | Example CSV input for New-BulkADUsers.ps1 |
+
+> Passwords are never stored in the scripts: they are taken as a `SecureString` and prompted for when not supplied.
 
 ---
 
@@ -172,9 +174,8 @@ The most complex challenge in this build was getting **AD replication working co
 
 ## Related Projects
 
--  [PowerShell Sysadmin Toolkit](../powershell-sysadmin-toolkit) — Reusable AD automation scripts
--  [Small Office Network Lab](../small-office-network-lab) — Cisco-based networking project covering VLAN segmentation, DHCP, and wireless AP deployment
--  [IT Support Runbooks](../it-support-runbooks) — Real-world troubleshooting documentation from volunteer IT work
+- [PowerShell Sysadmin Toolkit](https://github.com/ebrima-jallow/Powershell-sysadmin-toolkit) — Reusable AD, patching and helpdesk automation scripts
+- [Incident Response Labs](https://github.com/ebrima-jallow/incident-response-labs) — SOC/IR investigations with write-ups, IOCs, ATT&CK mapping and reproducible kits
 
 ---
 
