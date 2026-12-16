@@ -1,18 +1,20 @@
 # Enterprise Active Directory Home Lab
 
-> A fully simulated enterprise IT environment built on VMware, featuring Windows Server 2022 domain infrastructure, automated user lifecycle management via PowerShell, and security-hardened Group Policy baselines designed to mirror real-world Tier 1/2 Sysadmin operations.
+> A fully simulated enterprise IT environment built on VMware, featuring Windows Server 2022 domain infrastructure, automated user lifecycle management via PowerShell, and security-hardened Group Policy baselines. It is the identity backbone I use for security work: the next phase turns on audit logging, attacks the domain and detects it.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Why This Matters for Security Operations](#why-this-matters-for-security-operations)
 - [Lab Architecture](#lab-architecture)
 - [Technologies Used](#technologies-used)
 - [What I Built & Configured](#what-i-built--configured)
 - [Challenges & Troubleshooting](#challenges--troubleshooting)
 - [Scripts Included](#scripts-included)
 - [Key Takeaways](#key-takeaways)
+- [Next Phase: Attack and Detect](#next-phase-attack-and-detect)
 - [Related Projects](#related-projects)
 
 ---
@@ -22,6 +24,20 @@
 This lab was built to simulate the kind of enterprise Active Directory environment you'd find at a mid-sized organization, the type of environment I support daily as an IT professional. Rather than just reading about AD administration, I wanted hands-on experience with the full lifecycle: building the domain from scratch, managing identities at scale, enforcing security policy, and automating repetitive Tier 1 tasks that eat up help desk time.
 
 **Goal:** Build a production-realistic AD environment and prove I can operate in it — not just describe it.
+
+---
+
+## Why This Matters for Security Operations
+
+Most Windows intrusions end up in Active Directory, so a SOC analyst has to know what normal looks like before they can spot abuse. This lab gives me that baseline:
+
+| What I built | Why a SOC analyst cares |
+|---|---|
+| Password and lockout GPOs | Lockout thresholds decide what a password spray looks like in the logs (Security 4625, 4740, 4771) |
+| OU and group design | Knowing where privileged accounts live makes changes to Domain Admins or service accounts stand out (4728, 4732) |
+| Stale account detection script | Dormant accounts are a common foothold; finding and disabling them reduces attack surface |
+| Two DCs with replication | Replication is what DCSync abuses; knowing which machines should replicate makes a rogue request obvious (4662) |
+| DNS troubleshooting | DNS is also where much attacker activity and C2 shows up |
 
 ---
 
@@ -168,7 +184,16 @@ The most complex challenge in this build was getting **AD replication working co
 - **GPO troubleshooting requires patience.** `gpresult`, `rsop.msc`, and event logs are your best friends when policy isn't applying as expected.
 - **PowerShell at scale changes everything.** Provisioning 50 users manually vs. a 10-second CSV import — automation isn't optional in a real environment, it's expected.
 - **FSMO roles matter more than most courses tell you.** Understanding which DC holds which role, and what breaks if that DC goes offline, is critical knowledge for any Sysadmin.
-- **Documentation is a skill.** Built and maintained internal runbooks throughout this lab as if I was onboarding a colleague — a habit that directly mirrors professional IT operations.
+
+---
+
+## Next Phase: Attack and Detect
+
+Planned, and tracked in my [Incident Response Labs](https://github.com/ebrima-jallow/incident-response-labs):
+
+1. Turn on Advanced Audit Policy and Sysmon on DC01 and WRK01, and forward logs to a home SIEM
+2. Simulate Kerberoasting, password spraying and a new Domain Admins member with Atomic Red Team
+3. Write and test a detection for each, and document it as a case write-up
 
 ---
 
@@ -181,7 +206,7 @@ The most complex challenge in this build was getting **AD replication working co
 
 ## About
 
-**Ebrima Jallow** — SOC Analyst | Security Monitoring & Incident Response
+**Ebrima Jallow** — Security Operations & Incident Response, moving into SOC from AWS data center operations
 - [LinkedIn](https://www.linkedin.com/in/ebrima-jallow1/)
 - B.Tech Computer Engineering (Minor in Cybersecurity), Delhi Technological University
 - GIAC GCIH · GSEC · GFACT
